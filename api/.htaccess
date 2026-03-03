@@ -1,0 +1,15 @@
+# Proteção da API
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Permitir apenas POST para save-menu.php e save-events.php
+    RewriteCond %{REQUEST_METHOD} !^(POST|OPTIONS)$
+    RewriteRule ^(save-menu|save-events)\.php$ - [F,L]
+</IfModule>
+
+# Headers de segurança
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "DENY"
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>

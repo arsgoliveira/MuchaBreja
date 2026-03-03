@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mucha Breja Rock Pub — Cervejas Artesanais</title>
+  <meta name="description" content="Mucha Breja Rock Pub — Cervejas artesanais, shows de rock, burgers e porções. Veja a agenda, o cardápio e faça seu pedido online." />
+  <link rel="icon" href="assets/img/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <!-- Carrinho Flutuante -->
+  <div id="cartSidebar" class="cart-sidebar">
+    <div class="cart-header">
+      <h3><i class="fa-solid fa-shopping-cart"></i> Seu Pedido</h3>
+      <button class="cart-close" id="cartClose"><i class="fa-solid fa-times"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <p>Seu carrinho está vazio</p>
+      </div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <strong>Total: <span id="cartTotal">R$ 0,00</span></strong>
+      </div>
+      <button class="btn btn-checkout" id="checkoutBtn" disabled>
+        <i class="fa-brands fa-whatsapp"></i> Finalizar no WhatsApp
+      </button>
+      <a href="#" id="goomerLink" class="btn btn-outline" target="_blank" rel="noopener">
+        <i class="fa-solid fa-external-link"></i> Ver no Goomer
+      </a>
+    </div>
+  </div>
+  <div class="cart-overlay" id="cartOverlay"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home">
+        <img src="assets/img/logo.jpg" alt="Logo Mucha Breja Rock Pub" class="logo">
+        <span class="brand-text">Mucha Breja</span>
+      </a>
+      <nav class="nav" id="nav">
+        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu">
+          <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        </button>
+        <ul id="navMenu" class="nav-menu">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#feed">Feed</a></li>
+          <li><a href="#cardapio">Cardápio</a></li>
+          <li><a href="#galeria">Galeria</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+      <button class="cart-btn" id="cartBtn">
+        <i class="fa-solid fa-shopping-cart"></i>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Banner de Divulgação Automático -->
+  <div id="promoBanner" class="promo-banner" style="display: none;">
+    <div class="container promo-banner-inner">
+      <button class="promo-close" id="promoClose" aria-label="Fechar banner">
+        <i class="fa-solid fa-times"></i>
+      </button>
+      <div class="promo-content">
+        <div class="promo-badge">
+          <i class="fa-solid fa-fire"></i> Próximo Evento
+        </div>
+        <div class="promo-info">
+          <h3 id="promoTitle"></h3>
+          <p id="promoDetails"></p>
+        </div>
+        <div class="promo-image" id="promoImage"></div>
+      </div>
+      <div class="promo-actions">
+        <a href="#" id="promoLink" class="btn btn-promo" target="_blank" rel="noopener">
+          <i class="fa-brands fa-instagram"></i> Ver no Instagram
+        </a>
+        <a href="#feed" class="btn btn-outline btn-promo">
+          <i class="fa-solid fa-calendar"></i> Ver Agenda
+        </a>
+      </div>
+      <div class="promo-indicators" id="promoIndicators"></div>
+    </div>
+  </div>
+
+  <main id="home">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <h1>Rock, Burger & Cerveja Artesanal</h1>
+          <p>Onde o rock encontra a boa cerveja. Shows, tributos e torneiras sempre cheias.</p>
+          <div class="hero-actions">
+            <a href="#cardapio" class="btn"><i class="fa-solid fa-utensils"></i> Ver Cardápio</a>
+            <a href="#feed" class="btn btn-outline"><i class="fa-solid fa-calendar"></i> Ver Eventos</a>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <i class="fa-solid fa-beer-mug-empty"></i>
+            <span>Cervejas Artesanais</span>
+          </div>
+          <div class="stat-item">
+            <i class="fa-solid fa-motorcycle"></i>
+            <span>Delivery Disponível</span>
+          </div>
+          <div class="stat-item">
+            <i class="fa-solid fa-music"></i>
+            <span>Shows ao Vivo</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feed de Posts/Eventos (Estilo Instagram) -->
+    <section id="feed" class="section feed-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title"><i class="fa-solid fa-bolt"></i> Feed de Eventos</h2>
+          <p class="section-subtitle">Acompanhe nossa agenda e novidades</p>
+        </div>
+        <div id="feedContainer" class="feed-container"></div>
+      </div>
+    </section>
+
+    <!-- Cardápio com Carrinho -->
+    <section id="cardapio" class="section alt">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title"><i class="fa-solid fa-beer-mug-empty"></i> Cardápio</h2>
+          <p class="section-subtitle">Peça pelo WhatsApp ou Goomer</p>
+        </div>
+        <div class="filters">
+          <button class="filter-btn active" data-cat="tudo">
+            <i class="fa-solid fa-th"></i> Tudo
+          </button>
+          <button class="filter-btn" data-cat="cervejas">
+            <i class="fa-solid fa-beer-mug-empty"></i> Cervejas
+          </button>
+          <button class="filter-btn" data-cat="burgers">
+            <i class="fa-solid fa-burger"></i> Burgers & Porções
+          </button>
+          <button class="filter-btn" data-cat="drinks">
+            <i class="fa-solid fa-martini-glass-citrus"></i> Drinks
+          </button>
+        </div>
+        <div id="menuGrid" class="menu-grid"></div>
+      </div>
+    </section>
+
+    <!-- Galeria de Fotos (Estilo Instagram) -->
+    <section id="galeria" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title"><i class="fa-solid fa-images"></i> Galeria</h2>
+          <p class="section-subtitle">Momentos especiais no Mucha Breja</p>
+        </div>
+        <div class="gallery-grid" id="galleryGrid">
+          <div class="gallery-item">
+            <img src="assets/img/hero.jpg" alt="Mucha Breja" loading="lazy">
+            <div class="gallery-overlay">
+              <i class="fa-solid fa-heart"></i>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <img src="assets/img/arraia.jpg" alt="Evento Arraia" loading="lazy">
+            <div class="gallery-overlay">
+              <i class="fa-solid fa-heart"></i>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <img src="assets/img/caldo.jpg" alt="Caldo" loading="lazy">
+            <div class="gallery-overlay">
+              <i class="fa-solid fa-heart"></i>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <img src="assets/img/emsantos.jpg" alt="Em Santos" loading="lazy">
+            <div class="gallery-overlay">
+              <i class="fa-solid fa-heart"></i>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <img src="assets/img/futrock.jpg" alt="FutRock" loading="lazy">
+            <div class="gallery-overlay">
+              <i class="fa-solid fa-heart"></i>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <img src="assets/img/sextarock.jpg" alt="Sexta Rock" loading="lazy">
+            <div class="gallery-overlay">
+              <i class="fa-solid fa-heart"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Delivery Info -->
+    <section id="delivery" class="section delivery-section">
+      <div class="container">
+        <div class="delivery-card">
+          <div class="delivery-content">
+            <h2><i class="fa-solid fa-motorcycle"></i> Delivery Disponível</h2>
+            <p>Peça pelo WhatsApp ou Goomer e receba em casa!</p>
+            <div class="delivery-options">
+              <a href="#" id="waDelivery" class="btn">
+                <i class="fa-brands fa-whatsapp"></i> Pedir no WhatsApp
+              </a>
+              <a href="#" id="goomerDelivery" class="btn btn-outline" target="_blank" rel="noopener">
+                <i class="fa-solid fa-external-link"></i> Pedir no Goomer
+              </a>
+            </div>
+          </div>
+          <div class="delivery-image">
+            <i class="fa-solid fa-motorcycle fa-4x"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato" class="section">
+      <div class="container contact-grid">
+        <div class="contact-card">
+          <h2 class="section-title">Contato</h2>
+          <ul class="contact-list">
+            <li>
+              <a href="https://www.instagram.com/muchabreja/" target="_blank" rel="noopener">
+                <i class="fa-brands fa-instagram"></i> @muchabreja
+              </a>
+            </li>
+            <li>
+              <a href="https://www.facebook.com/muchabrejabeerstore" target="_blank" rel="noopener">
+                <i class="fa-brands fa-facebook-f"></i> Mucha Breja Beer Store
+              </a>
+            </li>
+            <li>
+              <a id="wa" href="#" target="_blank" rel="noopener">
+                <i class="fa-brands fa-whatsapp"></i> WhatsApp
+              </a>
+            </li>
+            <li>
+              <i class="fa-solid fa-location-dot"></i> 
+              Av. Rei Alberto I, 161 - Ponta da Praia, Santos - SP, 11030-381
+            </li>
+            <li>
+              <i class="fa-regular fa-clock"></i> 
+              Dom 18:00–00:30 · Seg–Qua 18:00–00:00 · Qui 18:00–00:30 · Sex–Sáb 18:00–02:00
+            </li>
+          </ul>
+        </div>
+        <div class="map-card">
+          <iframe
+            src="https://www.google.com/maps?q=Av.+Rei+Alberto+I,+161+-+Ponta+da+Praia,+Santos+-+SP,+11030-381&output=embed"
+            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Mucha Breja Rock Pub — Cervejas Artesanais. Todos os direitos reservados.</p>
+      <div class="social">
+        <a href="https://www.facebook.com/muchabrejabeerstore" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/muchabreja/" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" id="whatsFooter" target="_blank" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/instagram-integration.js"></script>
+  <script src="assets/js/facebook-integration.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

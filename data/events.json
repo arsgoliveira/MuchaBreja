@@ -1,0 +1,56 @@
+[
+  {
+    "date": "2025-10-24",
+    "title": "Tributo a AC/DC - High Voltage",
+    "time": "21:00",
+    "type": "Tributo",
+    "price": "R$ 25,00",
+    "description": "Noite especial com tributo ao maior rock do mundo! Venha curtir os maiores hits do AC/DC.",
+    "link": "https://www.instagram.com/muchabreja/",
+    "image": "futrock"
+  },
+  {
+    "date": "2025-10-26",
+    "title": "Domingo do Classic Rock",
+    "time": "19:30",
+    "type": "Show ao vivo",
+    "description": "Domingo especial com os maiores clássicos do rock. Banda ao vivo e cerveja gelada!",
+    "image": "sextarock"
+  },
+  {
+    "date": "2025-11-01",
+    "title": "Noite do Blues com Convidados",
+    "time": "21:00",
+    "type": "Blues Session",
+    "price": "R$ 20,00",
+    "description": "Sessão de blues com músicos convidados. Ambiente descontraído e boa música.",
+    "image": "emsantos"
+  },
+  {
+    "date": "2025-11-08",
+    "title": "Sexta Rock - Noite de Tributos",
+    "time": "22:00",
+    "type": "Tributo",
+    "price": "R$ 30,00",
+    "description": "Sexta especial com tributos às maiores bandas de rock. Não perca!",
+    "link": "https://www.instagram.com/muchabreja/",
+    "image": "sextarock"
+  },
+  {
+    "date": "2025-11-15",
+    "title": "Arraia do Rock",
+    "time": "18:00",
+    "type": "Evento Especial",
+    "description": "Festa junina com muito rock! Comida típica, cerveja artesanal e shows ao vivo.",
+    "image": "arraia"
+  },
+  {
+    "date": "2025-11-22",
+    "title": "Projeto Acústico",
+    "time": "20:00",
+    "type": "Show Acústico",
+    "price": "R$ 15,00",
+    "description": "Noite de música acústica com repertório variado. Ambiente intimista e descontraído.",
+    "image": "projeto"
+  }
+]

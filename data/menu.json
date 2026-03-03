@@ -1,0 +1,104 @@
+[
+  {
+    "category": "cervejas",
+    "name": "IPA da Casa",
+    "size": "473ml",
+    "price": 26.9,
+    "description": "Lúpulo cítrico e amargor médio. Cerveja artesanal refrescante.",
+    "image": "assets/img/cerveja-ipa.jpg"
+  },
+  {
+    "category": "cervejas",
+    "name": "Stout Cremosa",
+    "size": "473ml",
+    "price": 27.9,
+    "description": "Notas de café e chocolate. Cerveja encorpada e cremosa."
+  },
+  {
+    "category": "cervejas",
+    "name": "Pilsen Artesanal",
+    "size": "473ml",
+    "price": 24.9,
+    "description": "Cerveja leve e refrescante, perfeita para qualquer ocasião."
+  },
+  {
+    "category": "cervejas",
+    "name": "Weissbier",
+    "size": "473ml",
+    "price": 28.9,
+    "description": "Cerveja de trigo alemã com notas frutadas e especiadas."
+  },
+  {
+    "category": "cervejas",
+    "name": "Pale Ale",
+    "size": "473ml",
+    "price": 25.9,
+    "description": "Equilibrada entre doce e amargo, com aroma de lúpulo."
+  },
+  {
+    "category": "burgers",
+    "name": "Rock Burger",
+    "price": 34.9,
+    "description": "180g, queijo cheddar, bacon crocante e molho especial da casa."
+  },
+  {
+    "category": "burgers",
+    "name": "Metal Burger",
+    "price": 38.9,
+    "description": "200g, queijo prato, cebola caramelizada, alface e tomate."
+  },
+  {
+    "category": "burgers",
+    "name": "Blues Burger",
+    "price": 32.9,
+    "description": "150g, queijo mussarela, rúcula, tomate seco e maionese temperada."
+  },
+  {
+    "category": "burgers",
+    "name": "Porção de Fritas",
+    "price": 22.0,
+    "description": "Porção individual de batatas fritas crocantes e douradas."
+  },
+  {
+    "category": "burgers",
+    "name": "Porção de Onion Rings",
+    "price": 24.0,
+    "description": "Anéis de cebola empanados, crocantes por fora e macios por dentro."
+  },
+  {
+    "category": "burgers",
+    "name": "Porção de Batata Rústica",
+    "price": 26.0,
+    "description": "Batatas rústicas temperadas com ervas e acompanhadas de molhos."
+  },
+  {
+    "category": "drinks",
+    "name": "Gin Tônica Clássica",
+    "price": 28.0,
+    "description": "Gin premium, tônica gelada e limão siciliano."
+  },
+  {
+    "category": "drinks",
+    "name": "Caipirinha de Cachaça",
+    "price": 22.0,
+    "description": "Cachaça artesanal, limão, açúcar e gelo. Tradicional brasileira."
+  },
+  {
+    "category": "drinks",
+    "name": "Mojito",
+    "price": 26.0,
+    "description": "Rum, hortelã fresca, limão, açúcar e água com gás."
+  },
+  {
+    "category": "drinks",
+    "name": "Whisky Sour",
+    "price": 32.0,
+    "description": "Whisky, suco de limão, açúcar e clara de ovo."
+  },
+  {
+    "category": "drinks",
+    "name": "Cerveja Artesanal + Shot",
+    "price": 35.0,
+    "description": "Cerveja artesanal da casa acompanhada de shot de cachaça ou whisky."
+  }
+]

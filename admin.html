@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Administrativo - Mucha Breja</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f5f5;
+      color: #333;
+    }
+
+    .admin-header {
+      background: linear-gradient(135deg, #FFD100, #ffd700);
+      color: #000;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .admin-header h1 {
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .admin-container {
+      max-width: 1200px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    .admin-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #ddd;
+    }
+
+    .tab-btn {
+      padding: 12px 24px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      color: #666;
+      border-bottom: 3px solid transparent;
+      transition: all 0.3s;
+    }
+
+    .tab-btn.active {
+      color: #FFD100;
+      border-bottom-color: #FFD100;
+      font-weight: 600;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .form-card {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #FFD100;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: #FFD100;
+      color: #000;
+    }
+
+    .btn-primary:hover {
+      background: #ffd700;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(255, 209, 0, 0.4);
+    }
+
+    .btn-secondary {
+      background: #6c757d;
+      color: white;
+    }
+
+    .btn-danger {
+      background: #dc3545;
+      color: white;
+    }
+
+    .items-list {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+
+    .item-row {
+      display: grid;
+      grid-template-columns: 60px 1fr 120px 100px 80px auto;
+      gap: 15px;
+      padding: 15px 20px;
+      border-bottom: 1px solid #eee;
+      align-items: center;
+    }
+
+    .item-row:last-child {
+      border-bottom: none;
+    }
+
+    .item-row:hover {
+      background: #f8f9fa;
+    }
+
+    .item-image {
+      width: 50px;
+      height: 50px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #f0f0f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .item-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .item-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+
+    .preview-image {
+      max-width: 200px;
+      max-height: 200px;
+      border-radius: 8px;
+      margin-top: 10px;
+      display: none;
+    }
+
+    .preview-image.show {
+      display: block;
+    }
+
+    .info-box {
+      background: #e7f3ff;
+      border-left: 4px solid #0066cc;
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 4px;
+    }
+
+    .info-box h3 {
+      margin-bottom: 8px;
+      color: #0066cc;
+    }
+
+    .export-buttons {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .item-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .item-actions {
+        justify-content: flex-end;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-header">
+    <h1><i class="fa-solid fa-utensils"></i> Painel Administrativo - Mucha Breja</h1>
+  </div>
+
+  <div class="admin-container">
+    <div class="admin-tabs">
+      <button class="tab-btn active" data-tab="menu">Cardápio</button>
+      <button class="tab-btn" data-tab="events">Eventos</button>
+      <button class="tab-btn" data-tab="export">Exportar/Importar</button>
+    </div>
+
+    <!-- Tab Cardápio -->
+    <div id="menu-tab" class="tab-content active">
+      <div class="form-card">
+        <h2 style="margin-bottom: 20px;"><i class="fa-solid fa-plus"></i> Adicionar Item ao Cardápio</h2>
+        <form id="menuForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nome do Item *</label>
+              <input type="text" id="itemName" required placeholder="Ex: IPA da Casa">
+            </div>
+            <div class="form-group">
+              <label>Categoria *</label>
+              <select id="itemCategory" required>
+                <option value="">Selecione...</option>
+                <option value="cervejas">Cervejas</option>
+                <option value="burgers">Burgers & Porções</option>
+                <option value="drinks">Drinks</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Preço (R$) *</label>
+              <input type="number" id="itemPrice" step="0.01" required placeholder="Ex: 26.90">
+            </div>
+            <div class="form-group">
+              <label>Tamanho (opcional)</label>
+              <input type="text" id="itemSize" placeholder="Ex: 473ml">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Descrição</label>
+            <textarea id="itemDescription" placeholder="Descreva o item..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>URL da Imagem (opcional)</label>
+            <input type="text" id="itemImage" placeholder="assets/img/cerveja-ipa.jpg ou URL completa">
+            <img id="imagePreview" class="preview-image" alt="Preview">
+          </div>
+
+          <div style="display: flex; gap: 10px;">
+            <button type="submit" class="btn btn-primary">
+              <i class="fa-solid fa-save"></i> Salvar Item
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="resetForm()">
+              <i class="fa-solid fa-rotate"></i> Limpar
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="form-card">
+        <h2 style="margin-bottom: 20px;"><i class="fa-solid fa-list"></i> Itens do Cardápio</h2>
+        <div id="menuItems" class="items-list">
+          <!-- Itens serão carregados aqui -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab Eventos -->
+    <div id="events-tab" class="tab-content">
+      <div class="form-card">
+        <h2 style="margin-bottom: 20px;"><i class="fa-solid fa-calendar-plus"></i> Adicionar Evento</h2>
+        <form id="eventForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Título do Evento *</label>
+              <input type="text" id="eventTitle" required>
+            </div>
+            <div class="form-group">
+              <label>Data *</label>
+              <input type="date" id="eventDate" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Horário</label>
+              <input type="time" id="eventTime">
+            </div>
+            <div class="form-group">
+              <label>Tipo</label>
+              <input type="text" id="eventType" placeholder="Ex: Show ao vivo, Tributo">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Preço (opcional)</label>
+              <input type="text" id="eventPrice" placeholder="Ex: R$ 25,00 ou Grátis">
+            </div>
+            <div class="form-group">
+              <label>Imagem</label>
+              <select id="eventImage">
+                <option value="">Selecione...</option>
+                <option value="hero">Hero</option>
+                <option value="arraia">Arraia</option>
+                <option value="caldo">Caldo</option>
+                <option value="emsantos">Em Santos</option>
+                <option value="futrock">FutRock</option>
+                <option value="sextarock">Sexta Rock</option>
+                <option value="projeto">Projeto</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Descrição</label>
+            <textarea id="eventDescription"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Link (opcional)</label>
+            <input type="url" id="eventLink" placeholder="https://www.instagram.com/muchabreja/">
+          </div>
+
+          <button type="submit" class="btn btn-primary">
+            <i class="fa-solid fa-save"></i> Salvar Evento
+          </button>
+        </form>
+      </div>
+
+      <div class="form-card">
+        <h2 style="margin-bottom: 20px;"><i class="fa-solid fa-calendar"></i> Eventos Cadastrados</h2>
+        <div id="eventsList" class="items-list">
+          <!-- Eventos serão carregados aqui -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab Exportar/Importar -->
+    <div id="export-tab" class="tab-content">
+      <div class="info-box">
+        <h3><i class="fa-solid fa-info-circle"></i> Exportar/Importar Dados</h3>
+        <p>Use estas opções para fazer backup dos dados ou importar de outra fonte.</p>
+      </div>
+
+      <div class="form-card">
+        <h2 style="margin-bottom: 20px;"><i class="fa-solid fa-download"></i> Exportar</h2>
+        <div class="export-buttons">
+          <button class="btn btn-primary" onclick="exportMenu()">
+            <i class="fa-solid fa-file-export"></i> Exportar Cardápio (JSON)
+          </button>
+          <button class="btn btn-primary" onclick="exportEvents()">
+            <i class="fa-solid fa-file-export"></i> Exportar Eventos (JSON)
+          </button>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <h2 style="margin-bottom: 20px;"><i class="fa-solid fa-upload"></i> Importar</h2>
+        <div class="form-group">
+          <label>Selecione arquivo JSON</label>
+          <input type="file" id="importFile" accept=".json">
+        </div>
+        <div class="form-group">
+          <label>Tipo de dados</label>
+          <select id="importType">
+            <option value="menu">Cardápio</option>
+            <option value="events">Eventos</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" onclick="importData()">
+          <i class="fa-solid fa-file-import"></i> Importar
+        </button>
+      </div>
+
+      <div class="form-card">
+        <h2 style="margin-bottom: 20px;"><i class="fa-solid fa-table"></i> Integração Google Sheets</h2>
+        <div class="info-box">
+          <h3>Como usar:</h3>
+          <ol style="margin-left: 20px; margin-top: 10px;">
+            <li>Crie uma planilha no Google Sheets</li>
+            <li>Configure as colunas: Nome, Categoria, Preço, Tamanho, Descrição, Imagem</li>
+            <li>Publique a planilha como JSON</li>
+            <li>Cole a URL abaixo</li>
+          </ol>
+        </div>
+        <div class="form-group">
+          <label>URL da Planilha Publicada (JSON)</label>
+          <input type="url" id="sheetsUrl" placeholder="https://docs.google.com/spreadsheets/d/.../gviz/tq?tqx=out:json">
+        </div>
+        <button class="btn btn-primary" onclick="loadFromSheets()">
+          <i class="fa-brands fa-google"></i> Carregar do Google Sheets
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
